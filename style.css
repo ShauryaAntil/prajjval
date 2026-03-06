@@ -1,0 +1,224 @@
+:root {
+    --primary: #8b5cf6;
+    --secondary: #ec4899;
+    --dark: #020617;
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+body {
+    background: var(--dark);
+    color: #fff;
+    overflow-x: hidden;
+    min-height: 200vh;
+}
+
+/* Aurora Background Effect */
+.aurora-bg {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background:
+        radial-gradient(circle at 20% 30%, #312e81 0%, transparent 40%),
+        radial-gradient(circle at 80% 70%, #4c1d95 0%, transparent 40%),
+        radial-gradient(circle at 50% 50%, #1e1b4b 0%, transparent 100%);
+    filter: blur(80px);
+}
+
+/* Glass Nav */
+.glass-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    position: fixed;
+    width: 100%;
+    z-index: 100;
+    background: rgba(2, 6, 23, 0.7);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--glass-border);
+}
+.logo {
+    font-weight: 800;
+    font-size: 1.5rem;
+    letter-spacing: -1px;
+}
+.logo span {
+    color: var(--primary);
+}
+.nav-links a {
+    color: #94a3b8;
+    text-decoration: none;
+    margin-right: 25px;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+.nav-links a:hover {
+    color: #fff;
+}
+
+.btn-glass {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    color: #fff;
+    padding: 10px 25px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.btn-glass:hover {
+    background: var(--primary);
+}
+
+/* Hero */
+.hero {
+    padding: 180px 10% 80px;
+    text-align: center;
+}
+.hero-tag {
+    background: rgba(139, 92, 246, 0.1);
+    color: var(--primary);
+    padding: 8px 16px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    display: inline-block;
+    margin-bottom: 20px;
+    border: 1px solid var(--primary);
+}
+.hero h1 {
+    font-size: 5rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+    line-height: 1;
+}
+.gradient-text {
+    background: linear-gradient(90deg, #fff, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.hero p {
+    color: #94a3b8;
+    font-size: 1.3rem;
+    max-width: 600px;
+    margin: 0 auto 40px;
+}
+
+/* Search Box */
+.search-box {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 10px;
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+    display: flex;
+    backdrop-filter: blur(10px);
+}
+.search-box input {
+    background: transparent;
+    border: none;
+    flex: 1;
+    padding: 0 20px;
+    color: #fff;
+    outline: none;
+}
+.search-box button {
+    background: #fff;
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 15px;
+    cursor: pointer;
+    font-size: 1.2rem;
+}
+
+/* Cards */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    padding: 80px 10%;
+}
+.glass-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    padding: 40px;
+    border-radius: 30px;
+    backdrop-filter: blur(10px);
+    transition: 0.5s;
+}
+.glass-card:hover {
+    transform: translateY(-15px);
+    border-color: var(--primary);
+    background: rgba(255, 255, 255, 0.05);
+}
+.icon-box {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+.difficulty {
+    display: block;
+    margin-top: 20px;
+    font-size: 0.8rem;
+    color: var(--primary);
+    font-weight: bold;
+}
+
+/* Watson Orb */
+.watson-orb {
+    position: fixed;
+    bottom: 40px;
+    right: 40px;
+    width: 70px;
+    height: 70px;
+    z-index: 1000;
+    cursor: pointer;
+}
+.orb-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+}
+.orb-glow {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: var(--primary);
+    filter: blur(15px);
+    opacity: 0.3;
+    animation: pulse 3s infinite;
+}
+.orb-icon {
+    font-weight: 800;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+@keyframes pulse {
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 0.3;
+    }
+    50% {
+        transform: scale(1.3);
+        opacity: 0.6;
+    }
+}
